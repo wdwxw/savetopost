@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>opcWise · 素材收集</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>opcWise</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="list">列表</button>
+      <button class="tab-btn" data-tab="add">添加</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-add" class="tab-panel">
+      <form id="add-form">
+        <label>
+          标题(可选)
+          <input type="text" name="title" placeholder="不填就用正文自动截断" />
+        </label>
+
+        <label>
+          正文 <span class="required">*</span>
+          <textarea name="body" rows="4" required placeholder="记点什么"></textarea>
+        </label>
+
+        <label>
+          链接(可选)
+          <input type="url" name="url" placeholder="https://" />
+        </label>
+
+        <label>
+          图片(可选)
+          <input type="file" name="image" accept="image/*" capture="environment" />
+        </label>
+
+        <label>
+          来源平台 <span class="required">*</span>
+          <select name="platform" required>
+            <option value="" disabled selected>请选择</option>
+          </select>
+        </label>
+
+        <label>
+          标签(可选,逗号分隔)
+          <input type="text" name="tags" list="tag-suggestions" placeholder="选题,结构" />
+          <datalist id="tag-suggestions"></datalist>
+        </label>
+
+        <button type="submit">保存</button>
+        <p id="add-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <section id="tab-list" class="tab-panel active">
+      <div class="filters">
+        <select id="filter-status">
+          <option value="pending" selected>待整理</option>
+          <option value="done">已整理</option>
+          <option value="all">全部</option>
+        </select>
+        <select id="filter-platform">
+          <option value="">全部平台</option>
+        </select>
+        <select id="filter-tag">
+          <option value="">全部标签</option>
+        </select>
+        <input type="search" id="filter-q" placeholder="搜索正文/标题关键词" />
+        <label class="filter-date">
+          从
+          <input type="date" id="filter-from" />
+        </label>
+        <label class="filter-date">
+          到
+          <input type="date" id="filter-to" />
+        </label>
+      </div>
+
+      <ul id="material-list" class="material-list"></ul>
+      <p id="list-empty" class="empty hidden">没有匹配的素材</p>
+    </section>
+  </main>
+
+  <template id="material-card-template">
+    <li class="card">
+      <div class="card-header">
+        <span class="platform-badge"></span>
+        <span class="status-badge"></span>
+      </div>
+      <h3 class="card-title"></h3>
+      <p class="card-body"></p>
+      <a class="card-url" target="_blank" rel="noopener"></a>
+      <img class="card-image hidden" />
+      <div class="card-tags"></div>
+      <div class="card-actions">
+        <button class="btn-toggle-status"></button>
+        <button class="btn-edit">编辑</button>
+        <button class="btn-delete">删除</button>
+      </div>
+      <form class="edit-form hidden">
+        <input type="text" name="title" placeholder="标题" />
+        <textarea name="body" rows="3"></textarea>
+        <input type="url" name="url" placeholder="链接" />
+        <select name="platform"></select>
+        <input type="text" name="tags" placeholder="标签,逗号分隔" />
+        <div class="edit-actions">
+          <button type="submit">保存</button>
+          <button type="button" class="btn-cancel-edit">取消</button>
+        </div>
+      </form>
+    </li>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
