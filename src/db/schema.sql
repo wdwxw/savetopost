@@ -4,8 +4,7 @@ CREATE TABLE IF NOT EXISTS materials (
   body TEXT NOT NULL,
   url TEXT,
   image_path TEXT,
-  -- platform 枚举校验由应用层 PLATFORMS (src/services/materials.js) 统一负责,
-  -- 这里不重复 CHECK 约束,避免加平台时要同步改两处。
+  -- platform 保留用于兼容历史/API 素材，快速笔记手动录入时可以不提供。
   platform TEXT NOT NULL,
   entry_method TEXT NOT NULL CHECK (entry_method IN ('manual', 'api')),
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done')),
@@ -16,7 +15,8 @@ CREATE TABLE IF NOT EXISTS materials (
 
 CREATE TABLE IF NOT EXISTS tags (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL UNIQUE
+  name TEXT NOT NULL UNIQUE,
+  sort_order INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS material_tags (

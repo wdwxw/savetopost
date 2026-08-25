@@ -2,6 +2,7 @@ const PLATFORMS = [
   '抖音', '小红书', '微博', 'B站', '公众号',
   '推特', '百度贴吧', '知乎', '皮皮虾', '其他',
 ];
+const DEFAULT_PLATFORM = '其他';
 
 function serializeMaterial(db, row) {
   const tags = db
@@ -9,7 +10,7 @@ function serializeMaterial(db, row) {
       `SELECT t.name FROM tags t
        JOIN material_tags mt ON mt.tag_id = t.id
        WHERE mt.material_id = ?
-       ORDER BY t.name`
+       ORDER BY t.sort_order, t.name COLLATE NOCASE`
     )
     .all(row.id)
     .map((t) => t.name);
@@ -32,7 +33,15 @@ function serializeMaterial(db, row) {
 
 function upsertTags(db, names) {
   const ids = [];
-  const insert = db.prepare('INSERT OR IGNORE INTO tags (name) VALUES (?)');
+  const hasCustomOrder = Boolean(
+    db.prepare('SELECT 1 FROM tags WHERE sort_order != 0 LIMIT 1').get()
+  );
+  const insert = hasCustomOrder
+    ? db.prepare(
+        `INSERT OR IGNORE INTO tags (name, sort_order)
+         VALUES (?, COALESCE((SELECT MAX(sort_order) + 1 FROM tags), 0))`
+      )
+    : db.prepare('INSERT OR IGNORE INTO tags (name) VALUES (?)');
   const select = db.prepare('SELECT id FROM tags WHERE name = ?');
   for (const raw of names ?? []) {
     const name = raw.trim();
@@ -47,9 +56,8 @@ export function createMaterial(db, data) {
   if (!data.body || !data.body.trim()) {
     throw new ValidationError('body 不能为空');
   }
-  if (!PLATFORMS.includes(data.platform)) {
-    throw new ValidationError(`platform 必须是以下之一: ${PLATFORMS.join(', ')}`);
-  }
+  // 快速笔记不要求来源平台；如果调用方仍传入平台名称，也不再限制取值。
+  const platform = data.platform || DEFAULT_PLATFORM;
 
   const result = db
     .prepare(
@@ -61,7 +69,7 @@ export function createMaterial(db, data) {
       body: data.body,
       url: data.url ?? null,
       image_path: data.image_path ?? null,
-      platform: data.platform,
+      platform,
       entry_method: data.entry_method,
       owner: 'default',
     });
@@ -92,9 +100,6 @@ export function updateMaterial(db, id, data) {
 
   if (data.status !== undefined && !STATUSES.includes(data.status)) {
     throw new ValidationError(`status 必须是以下之一: ${STATUSES.join(', ')}`);
-  }
-  if (data.platform !== undefined && !PLATFORMS.includes(data.platform)) {
-    throw new ValidationError(`platform 必须是以下之一: ${PLATFORMS.join(', ')}`);
   }
   if (data.body !== undefined && !data.body.trim()) {
     throw new ValidationError('body 不能为空');

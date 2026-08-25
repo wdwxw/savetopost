@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fafafa" />
+  <meta name="application-name" content="saveToPost" />
+  <title>saveToPost · Quick Notes · Playground</title>
+  <link rel="stylesheet" href="/playground.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="返回 saveToPost">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">saveToPost</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-product">Quick Notes</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="prototype-label"><span class="live-dot"></span> Playground</span>
+        <button class="manage-button" id="manage-tags" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 5.25h12M4 10h12M4 14.75h12" />
+            <circle cx="7" cy="5.25" r="1.5" />
+            <circle cx="13" cy="10" r="1.5" />
+            <circle cx="8" cy="14.75" r="1.5" />
+          </svg>
+          <span>管理标签</span>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 2.25v1.5M10 16.25v1.5M17.75 10h-1.5M3.75 10h-1.5M15.48 4.52l-1.06 1.06M5.58 14.42l-1.06 1.06M15.48 15.48l-1.06-1.06M5.58 5.58L4.52 4.52" />
+            <circle cx="10" cy="10" r="3.25" />
+          </svg>
+        </button>
+        <a class="back-link" href="/">当前功能 <span aria-hidden="true">↗</span></a>
+        <span class="avatar" aria-label="用户">W</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> QUICK CAPTURE</div>
+          <h1>把灵感，留在<br /><em>刚刚好的地方。</em></h1>
+          <p class="intro-copy">先记下来，剩下的稍后再整理。</p>
+        </div>
+        <div class="intro-note">
+          <span class="intro-note-mark">⌘</span>
+          <span>轻按几下，<br />让想法不再错过。</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Quick Notes 工作台">
+        <aside class="sidebar">
+          <div class="sidebar-label">工作台</div>
+          <nav class="view-switch" aria-label="页面切换">
+            <button class="view-button active" type="button" data-view="add">
+              <span class="view-icon add-icon" aria-hidden="true">＋</span>
+              <span>添加笔记</span>
+              <kbd>N</kbd>
+            </button>
+            <button class="view-button" type="button" data-view="list">
+              <span class="view-icon list-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>最近笔记</span>
+              <span class="view-count">3</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-tip">
+            <span class="tip-icon">✦</span>
+            <div>
+              <strong>保持轻盈</strong>
+              <p>现在只记录，不急着分类。</p>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <span>本地 Playground</span>
+            <span class="status-chip"><span></span> Demo</span>
+          </div>
+        </aside>
+
+        <div class="workspace-main">
+          <section class="view-panel active" id="add-view" data-panel="add">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">NEW NOTE</span>
+                <h2>记录一个想法</h2>
+              </div>
+              <span class="save-hint"><kbd>⌘</kbd><span>+</span><kbd>↵</kbd> 保存</span>
+            </div>
+
+            <div class="composer-card">
+              <div class="composer-topline">
+                <span class="composer-status"><span></span> 正在写作</span>
+                <span class="composer-date">今天 · <span id="current-time">09:41</span></span>
+              </div>
+
+              <form id="playground-form">
+                <input class="note-title-input" id="note-title" type="text" placeholder="标题（可选）" autocomplete="off" />
+                <textarea class="note-body-input" id="note-body" required rows="7" placeholder="此刻在想什么？"></textarea>
+
+                <div class="tag-section">
+                  <div class="tag-section-heading">
+                    <span>标签</span>
+                    <span>选择已有标签，或创建一个新的</span>
+                  </div>
+                  <div class="tag-list" id="tag-list" role="group" aria-label="选择标签">
+                    <button class="tag-add" type="button" id="open-tag-creator"><span>＋</span> 新建标签</button>
+                  </div>
+                  <div class="tag-creator hidden" id="tag-creator">
+                    <input id="new-tag" type="text" maxlength="24" placeholder="输入标签名称" autocomplete="off" />
+                    <button type="button" id="confirm-tag">添加</button>
+                  </div>
+                </div>
+
+                <div class="composer-footer">
+                  <span class="privacy-note"><span class="lock-icon" aria-hidden="true">⌁</span> 仅保存在本地 Playground</span>
+                  <button class="primary-button" type="submit">保存笔记 <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+            </div>
+
+            <div class="under-card-note"><span>⌘</span> 快速记录没有负担，整理可以留到以后。</div>
+          </section>
+
+          <section class="view-panel" id="list-view" data-panel="list" hidden>
+            <div class="panel-heading list-heading">
+              <div>
+                <span class="section-kicker">YOUR NOTES</span>
+                <h2>最近笔记</h2>
+              </div>
+              <button class="small-action" type="button" data-switch-to="add">＋ 新建</button>
+            </div>
+            <div class="list-toolbar">
+              <span><strong id="note-total">3</strong> 条笔记</span>
+              <button type="button" class="sort-button">最近更新 <span>⌄</span></button>
+            </div>
+            <div class="tag-filter-bar">
+              <span class="tag-filter-label">按标签</span>
+              <div class="tag-filters" id="list-tag-filters" role="group" aria-label="按标签筛选"></div>
+            </div>
+            <div class="notes-list" id="notes-list"></div>
+          </section>
+        </div>
+
+        <aside class="insights" aria-label="概览">
+          <div class="insight-card progress-card">
+            <div class="insight-card-top"><span class="section-kicker">TODAY</span><span class="sparkle">✦</span></div>
+            <div class="progress-number"><strong>03</strong><span>/ 05</span></div>
+            <p>今天已经捕捉了<br />三个不错的想法。</p>
+            <div class="progress-track"><span style="width: 60%"></span></div>
+            <div class="progress-caption"><span>保持节奏</span><span>60%</span></div>
+          </div>
+
+          <div class="insight-card tag-overview">
+            <div class="insight-card-top"><span class="section-kicker">FREQUENT TAGS</span><span class="more-button">···</span></div>
+            <div class="mini-tags">
+              <span><i class="tag-dot violet"></i> 灵感 <b>12</b></span>
+              <span><i class="tag-dot blue"></i> 选题 <b>08</b></span>
+              <span><i class="tag-dot amber"></i> 结构 <b>05</b></span>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>Ideas are cheap.<br /><strong>Execution is everything.</strong></p>
+            <span class="quote-source">— 设计你的工作流</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="tag-manager-backdrop">
+    <section class="tag-manager" role="dialog" aria-modal="true" aria-labelledby="tag-manager-title">
+      <header class="manager-header">
+        <div>
+          <span class="section-kicker">WORKSPACE SETTINGS</span>
+          <h2 id="tag-manager-title">管理标签</h2>
+          <p>统一维护标签，之后随时可以复用。</p>
+        </div>
+        <button class="modal-close" id="close-tag-manager" type="button" aria-label="关闭标签管理">×</button>
+      </header>
+
+      <div class="manager-toolbar">
+        <span><strong id="managed-tag-count">4</strong> 个标签</span>
+        <label class="manager-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.75" /><path d="m12 12 4 4" /></svg>
+          <input id="manager-search-input" type="search" placeholder="搜索标签" autocomplete="off" />
+        </label>
+      </div>
+
+      <form class="manager-add" id="manager-add-form">
+        <span class="manager-add-icon">＋</span>
+        <input id="manager-new-tag" type="text" maxlength="24" placeholder="新增一个标签" autocomplete="off" />
+        <button type="submit">添加</button>
+      </form>
+
+      <div class="managed-tags" id="managed-tags"></div>
+      <p class="manager-footnote">拖动左侧手柄调整顺序；删除标签会同时移除它在笔记上的关联。</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/playground.js"></script>
+</body>
+</html>

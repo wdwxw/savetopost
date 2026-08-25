@@ -56,15 +56,24 @@ describe('POST /api/materials — 手动录入', () => {
     expect(res.body.error).toMatch(/body/);
   });
 
-  it('platform 不在枚举里时返回 400', async () => {
+  it('来源平台不受枚举限制', async () => {
     const { app } = buildTestApp();
 
     const res = await request(app)
       .post('/api/materials')
       .field('body', '内容')
-      .field('platform', '不存在的平台');
+      .field('platform', '任意平台');
 
-    expect(res.status).toBe(400);
-    expect(res.body.error).toMatch(/platform/);
+    expect(res.status).toBe(201);
+    expect(res.body.platform).toBe('任意平台');
+  });
+
+  it('不填写来源平台也可以创建素材', async () => {
+    const { app } = buildTestApp();
+
+    const res = await request(app).post('/api/materials').field('body', '没有来源平台的内容');
+
+    expect(res.status).toBe(201);
+    expect(res.body.platform).toBe('其他');
   });
 });
